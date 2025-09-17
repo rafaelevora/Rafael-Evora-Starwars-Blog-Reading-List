@@ -1,14 +1,30 @@
 import useGlobalReducer from "../hooks/useGlobalReducer";
 import { Link } from "react-router-dom";
+import { useState } from "react";
 import 'bootstrap-icons/font/bootstrap-icons.css';
 
 export const CardVehicles = ({ name, uid }) => {
   const { store, dispatch } = useGlobalReducer();
+  const [animate, setAnimate] = useState(false);
 
-  // Check if this vehicle is already in favorites
   const isFavorite = store.favorites.some(
-  item => item.uid === uid && item.type === "vehicle"
-);
+    item => item.uid === uid && item.type === "vehicle"
+  );
+
+  const handleClick = () => {
+    setAnimate(true);
+    setTimeout(() => setAnimate(false), 500);
+
+    dispatch({
+      type: "toggleFavorite",
+      payload: {
+        uid,
+        name,
+        type: "vehicle",
+        image: `https://github.com/breatheco-de/swapi-images/blob/master/public/images/vehicles/${uid}.jpg?raw=true`
+      }
+    });
+  };
 
   return (
     <div className="card" style={{ width: "18rem" }}>
@@ -26,23 +42,10 @@ export const CardVehicles = ({ name, uid }) => {
             Go to <strong>{name}</strong>
           </Link>
 
-          {/* Toggle favorite button */}
           <button
             type="button"
-            className={`btn ${isFavorite ? "btn-danger" : "btn-outline-danger"}`}
-            onClick={() =>
-                dispatch({
-                    type: "toggleFavorite",
-                    payload: {
-                        uid,
-                        name,
-                        type: "vehicle", // change for vehicle or planet
-                        image: "...image URL..."
-                    }
-                    })
-
-
-            }
+            className={`btn ${isFavorite ? "btn-danger" : "btn-outline-danger"} ${animate ? 'explode' : ''}`}
+            onClick={handleClick}
           >
             <i className="bi bi-heart-fill"></i>
           </button>
