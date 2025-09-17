@@ -9,9 +9,9 @@ export const Favorites = () => {
   if (store.favorites.length === 0) return <p>No favorites yet</p>;
 
   return (
-    <div className="m-5">
+    <div className="m-5 d-flex text-center flex-column">
       <h2>Favorites</h2>
-      <div className="d-flex flex-wrap" style={{ gap: "1rem" }}>
+      <div className="d-flex flex-wrap mt-4" style={{ gap: "1rem" }}>
         {store.favorites.map(item => {
           // Depending on type, render the correct card
           if(item.type === 'character') return <CardCharacters key={item.uid} name={item.name} uid={item.uid} />;

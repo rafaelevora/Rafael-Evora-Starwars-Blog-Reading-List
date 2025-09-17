@@ -22,7 +22,7 @@ export const CardVehicles = ({ name, uid }) => {
       <div className="card-body">
         <h5 className="card-title">{name}</h5>
         <div className="d-flex justify-content-between">
-          <Link to={`/individualvehicle/${uid}`} className="btn btn-primary">
+          <Link to={`/individualvehicle/${uid}`} className="btn btn-secondary">
             Go to <strong>{name}</strong>
           </Link>
 
