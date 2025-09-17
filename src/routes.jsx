@@ -9,6 +9,12 @@ import { Layout } from "./pages/Layout";
 import { Home } from "./pages/Home";
 import { Single } from "./pages/Single";
 import { Demo } from "./pages/Demo";
+import { Favorites } from "./pages/Favorites";
+import { IndividualCharacter } from "./pages/IndividualCharacter";
+import { IndividualVehicle } from "./pages/IndividualVehicle";
+import { IndividualPlanet } from "./pages/IndividualPlanet";
+
+// Define the router using createBrowserRouter and createRoutesFromElements.
 
 export const router = createBrowserRouter(
     createRoutesFromElements(
@@ -25,6 +31,11 @@ export const router = createBrowserRouter(
         <Route path= "/" element={<Home />} />
         <Route path="/single/:theId" element={ <Single />} />  {/* Dynamic route for single items */}
         <Route path="/demo" element={<Demo />} />
+        <Route path="/favorites" element={<Favorites />} />
+        <Route path="/individualcharacter/:uid" element={<IndividualCharacter />} />
+        <Route path="/individualvehicle/:uid" element={<IndividualVehicle />} />
+        <Route path="/individualplanet/:uid" element={<IndividualPlanet />} />
+        
       </Route>
     )
 );
